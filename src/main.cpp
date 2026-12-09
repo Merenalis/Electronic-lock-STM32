@@ -36,11 +36,14 @@ int main() {
 
   Keypad keypad(timer, gpio);
   keypad.init();
+  DoorSensor door_sensor(timer, gpio, GPIO::GPIO_Port::GPIO_A, 0);
+  door_sensor.init();
 
-  App app(timer, servo, lcd);
+  App app(timer, servo, lcd, door_sensor);
   app.init();
 
   while (true) {
+    door_sensor.update();
     keypad.update();
 
     char key = keypad.get_key();

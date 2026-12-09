@@ -32,7 +32,7 @@ void PinEntry::clear() {
 }
 
 const char *PinEntry::data() const { return buffer; }
-const uint8_t PinEntry::get_legnth() const { return length; }
+const uint8_t PinEntry::get_length() const { return length; }
 
 bool PinEntry::matches(const char *code) const {
   return strncmp(buffer, code, MAX_LEN) == 0;

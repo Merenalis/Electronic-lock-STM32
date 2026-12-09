@@ -15,5 +15,5 @@ public:
   void clear();
   const char *data() const;
   bool matches(const char *code) const;
-  const uint8_t get_legnth() const;
+  const uint8_t get_length() const;
 };

@@ -1,14 +1,22 @@
+#include "../drivers/door_sensor.hpp"
 #include "../drivers/lcd.hpp"
 #include "../drivers/pin_entry.hpp"
 #include "../drivers/servo.hpp"
 #include "../drivers/timer.hpp"
 
-enum class LockState { WAITING_FOR_PIN, ACCESS_GRANTED, ACCESS_DENIED };
+enum class LockState {
+  WAITING_FOR_PIN,
+  ACCESS_GRANTED,
+  ACCESS_DENIED,
+  DOOR_OPEN,
+  CLOSING_DELAY,
+  LOCKED_OUT
+};
 
 class App {
 public:
-  App(Timer &timer, Servo &servo, LCD &lcd)
-      : timer(&timer), servo(&servo), lcd(&lcd) {}
+  App(Timer &timer, Servo &servo, LCD &lcd, DoorSensor &door_sensor)
+      : timer(&timer), servo(&servo), lcd(&lcd), door_sensor(&door_sensor) {}
 
   void init();
   void handle_state(LockState new_state);
@@ -22,11 +30,17 @@ private:
   Timer *timer;
   Servo *servo;
   LCD *lcd;
+  DoorSensor *door_sensor;
   LockState state;
   PinEntry pin_entry;
   const char *password_ = "1234";
   uint32_t unlock_time = 0;
   uint32_t state_time = 0;
-  uint32_t unlock_duration = 5000;
-  uint32_t denied_duration = 5000;
+  uint8_t failed_attempts = 0;
+
+  static constexpr uint8_t failed_attempts_to_lock = 5;
+  static constexpr uint32_t lockout_duration = 30000;
+  static constexpr uint32_t unlock_duration = 5000;
+  static constexpr uint32_t denied_duration = 5000;
+  static constexpr uint32_t closing_delay = 2000;
 };

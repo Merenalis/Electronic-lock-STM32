@@ -2,12 +2,19 @@
 #include <string.h>
 
 void App::init() {
-  state = LockState::WAITING_FOR_PIN;
   state_time = timer->get_millis();
-  close_lock();
-  lcd->clear();
-  lcd->set_cursor(0, 0);
-  lcd->lcd_print("Enter pin:");
+  DoorState door_state = door_sensor->get_state();
+  if (door_state == DoorState::CLOSED) {
+    state = LockState::WAITING_FOR_PIN;
+    close_lock();
+    lcd->set_cursor(1, 0);
+    lcd->lcd_print("Door: CLOSED");
+  } else {
+    state = LockState::DOOR_OPEN;
+    lcd->clear();
+    lcd->set_cursor(1, 0);
+    lcd->lcd_print("Door: OPEN");
+  }
 }
 
 void App::handle_state(LockState new_state) {
@@ -18,15 +25,28 @@ void App::handle_state(LockState new_state) {
 
   switch (state) {
   case LockState::WAITING_FOR_PIN:
-    close_lock();
+    if (door_sensor->get_state() == DoorState::CLOSED) {
+      close_lock();
+    }
     break;
   case LockState::ACCESS_GRANTED:
     open_lock();
+    failed_attempts = 0;
 
     break;
   case LockState::ACCESS_DENIED:
     lcd->clear();
     lcd->lcd_print("Access denied");
+    break;
+  case LockState::DOOR_OPEN:
+    lcd->set_cursor(1, 0);
+    lcd->lcd_print("Door: OPEN");
+
+    break;
+  case LockState::LOCKED_OUT:
+    lcd->clear();
+    lcd->lcd_print("Too many attempts");
+
     break;
   default:
     break;
@@ -39,7 +59,9 @@ void App::update() {
     break;
 
   case LockState::ACCESS_GRANTED:
-    if (timer->get_millis() - state_time >= unlock_duration) {
+    if (door_sensor->get_state() == DoorState::OPEN) {
+      handle_state(LockState::DOOR_OPEN);
+    } else if (timer->get_millis() - state_time >= unlock_duration) {
       handle_state(LockState::WAITING_FOR_PIN);
     }
     break;
@@ -49,6 +71,25 @@ void App::update() {
       handle_state(LockState::WAITING_FOR_PIN);
     }
     break;
+  case LockState::DOOR_OPEN:
+    if (door_sensor->get_state() == DoorState::CLOSED) {
+      handle_state(LockState::CLOSING_DELAY);
+    }
+    break;
+
+  case LockState::CLOSING_DELAY:
+    if (door_sensor->get_state() == DoorState::OPEN) {
+      handle_state(LockState::DOOR_OPEN);
+    } else if (timer->get_millis() - state_time >= closing_delay) {
+      handle_state(LockState::WAITING_FOR_PIN);
+    }
+    break;
+
+  case LockState::LOCKED_OUT:
+    if (timer->get_millis() - state_time >= lockout_duration) {
+      failed_attempts = 0;
+      handle_state(LockState::WAITING_FOR_PIN);
+    }
   }
 }
 
@@ -75,14 +116,20 @@ void App::handle_key(char key) {
     if (pin_entry.matches(password_)) {
       handle_state(LockState::ACCESS_GRANTED);
     } else {
-      handle_state(LockState::ACCESS_DENIED);
+      failed_attempts++;
+
+      if (failed_attempts == 5) {
+        handle_state(LockState::LOCKED_OUT);
+      } else {
+        handle_state(LockState::ACCESS_DENIED);
+      }
     }
 
     pin_entry.clear();
     break;
   }
   case PinEntry::Result::Changed: {
-    uint8_t length = pin_entry.get_legnth();
+    uint8_t length = pin_entry.get_length();
 
     lcd->set_cursor(0, 10 + length);
     lcd->lcd_print(&pin_entry.data()[length - 1]);

@@ -5,8 +5,13 @@ void DoorSensor::init() {
   if (gpio_ == nullptr || timer_ == nullptr) {
     return;
   }
+  uint8_t start = timer_->get_millis();
+
   gpio_->init(port_, pin_, GPIO::GPIO_Mode::Input, GPIO::GPIO_Config::Pull_Up,
               GPIO::GPIO_Speed::MHz_2);
+
+  while (timer_->get_millis() - start < 100) {
+  }
   GPIO::GPIO_State raw_state = gpio_->read(port_, pin_);
   state = raw_to_state(raw_state);
   last_raw_state = raw_to_state(raw_state);
