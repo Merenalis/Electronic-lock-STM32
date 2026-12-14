@@ -1,11 +1,13 @@
 #include "app/app.hpp"
 #include "drivers/door_sensor.hpp"
+#include "drivers/flash_driver.hpp"
 #include "drivers/gpio.hpp"
 #include "drivers/i2c.hpp"
 #include "drivers/keypad.hpp"
 #include "drivers/lcd.hpp"
 #include "drivers/pin_entry.hpp"
 #include "drivers/servo.hpp"
+#include "drivers/storage.hpp"
 #include "drivers/timer.hpp"
 #include "stm32f1xx.h"
 #include "system/system.hpp"
@@ -38,8 +40,12 @@ int main() {
   keypad.init();
   DoorSensor door_sensor(timer, gpio, GPIO::GPIO_Port::GPIO_A, 0);
   door_sensor.init();
+  FlashDriver flash_driver;
+  Storage storage(flash_driver);
+  storage.init();
 
-  App app(timer, servo, lcd, door_sensor);
+  App app(timer, servo, lcd, door_sensor, storage);
+
   app.init();
 
   while (true) {

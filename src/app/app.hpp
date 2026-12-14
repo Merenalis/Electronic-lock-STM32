@@ -2,6 +2,7 @@
 #include "../drivers/lcd.hpp"
 #include "../drivers/pin_entry.hpp"
 #include "../drivers/servo.hpp"
+#include "../drivers/storage.hpp"
 #include "../drivers/timer.hpp"
 
 enum class LockState {
@@ -15,8 +16,10 @@ enum class LockState {
 
 class App {
 public:
-  App(Timer &timer, Servo &servo, LCD &lcd, DoorSensor &door_sensor)
-      : timer(&timer), servo(&servo), lcd(&lcd), door_sensor(&door_sensor) {}
+  App(Timer &timer, Servo &servo, LCD &lcd, DoorSensor &door_sensor,
+      Storage &storage)
+      : timer(&timer), servo(&servo), lcd(&lcd), door_sensor(&door_sensor),
+        storage(&storage) {}
 
   void init();
   void handle_state(LockState new_state);
@@ -31,9 +34,9 @@ private:
   Servo *servo;
   LCD *lcd;
   DoorSensor *door_sensor;
+  Storage *storage;
   LockState state;
   PinEntry pin_entry;
-  const char *password_ = "1234";
   uint32_t unlock_time = 0;
   uint32_t state_time = 0;
   uint8_t failed_attempts = 0;

@@ -113,7 +113,7 @@ void App::handle_key(char key) {
 
   switch (result) {
   case PinEntry::Result::Submitted: {
-    if (pin_entry.matches(password_)) {
+    if (pin_entry.matches(storage->get_pin())) {
       handle_state(LockState::ACCESS_GRANTED);
     } else {
       failed_attempts++;

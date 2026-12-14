@@ -1,14 +1,92 @@
 [
     {
-        "command": "C:\\Users\\Rostyslav\\.platformio\\packages\\toolchain-gccarmnoneeabi\\bin\\arm-none-eabi-gcc.exe -mthumb -mcpu=cortex-m3 -x assembler-with-cpp -DPLATFORMIO=60200 -DSTM32F103xB -DSTM32F1 -DF_CPU=72000000L -IC:\\Users\\Rostyslav\\.platformio\\packages\\framework-cmsis\\CMSIS\\Include -IC:\\Users\\Rostyslav\\.platformio\\packages\\framework-cmsis-stm32f1\\Include -c -o .pio\\build\\genericSTM32F103C8\\FrameworkCMSIS\\gcc\\startup_stm32f103xb.o C:\\Users\\Rostyslav\\.platformio\\packages\\framework-cmsis-stm32f1\\Source\\Templates\\gcc\\startup_stm32f103xb.S",
+        "command": "C:\\Users\\Rostyslav\\.platformio\\packages\\toolchain-gccarmnoneeabi\\bin\\arm-none-eabi-gcc.exe -mthumb -mcpu=cortex-m3 -x assembler-with-cpp -DPLATFORMIO=60200 -DSTM32F1 -DSTM32F103xB -DF_CPU=72000000L -IC:\\Users\\Rostyslav\\.platformio\\packages\\framework-cmsis\\CMSIS\\Include -IC:\\Users\\Rostyslav\\.platformio\\packages\\framework-cmsis-stm32f1\\Include -c -o .pio\\build\\bluepill_f103c8\\FrameworkCMSIS\\gcc\\startup_stm32f103xb.o C:\\Users\\Rostyslav\\.platformio\\packages\\framework-cmsis-stm32f1\\Source\\Templates\\gcc\\startup_stm32f103xb.S",
         "directory": "C:\\Users\\Rostyslav\\Documents\\PlatformIO\\Projects\\Electronic smart lock",
         "file": "C:\\Users\\Rostyslav\\.platformio\\packages\\framework-cmsis-stm32f1\\Source\\Templates\\gcc\\startup_stm32f103xb.S",
-        "output": ".pio\\build\\genericSTM32F103C8\\FrameworkCMSIS\\gcc\\startup_stm32f103xb.o"
+        "output": ".pio\\build\\bluepill_f103c8\\FrameworkCMSIS\\gcc\\startup_stm32f103xb.o"
     },
     {
-        "command": "C:\\Users\\Rostyslav\\.platformio\\packages\\toolchain-gccarmnoneeabi\\bin\\arm-none-eabi-gcc.exe -o .pio\\build\\genericSTM32F103C8\\FrameworkCMSIS\\system_stm32f1xx.o -c -Os -ffunction-sections -fdata-sections -Wall -mthumb -mcpu=cortex-m3 -DPLATFORMIO=60200 -DSTM32F103xB -DSTM32F1 -DF_CPU=72000000L -IC:\\Users\\Rostyslav\\.platformio\\packages\\framework-cmsis\\CMSIS\\Include -IC:\\Users\\Rostyslav\\.platformio\\packages\\framework-cmsis-stm32f1\\Include C:\\Users\\Rostyslav\\.platformio\\packages\\framework-cmsis-stm32f1\\Source\\Templates\\system_stm32f1xx.c",
+        "command": "C:\\Users\\Rostyslav\\.platformio\\packages\\toolchain-gccarmnoneeabi\\bin\\arm-none-eabi-gcc.exe -o .pio\\build\\bluepill_f103c8\\FrameworkCMSIS\\system_stm32f1xx.o -c -Os -ffunction-sections -fdata-sections -Wall -mthumb -mcpu=cortex-m3 -DPLATFORMIO=60200 -DSTM32F1 -DSTM32F103xB -DF_CPU=72000000L -IC:\\Users\\Rostyslav\\.platformio\\packages\\framework-cmsis\\CMSIS\\Include -IC:\\Users\\Rostyslav\\.platformio\\packages\\framework-cmsis-stm32f1\\Include C:\\Users\\Rostyslav\\.platformio\\packages\\framework-cmsis-stm32f1\\Source\\Templates\\system_stm32f1xx.c",
         "directory": "C:\\Users\\Rostyslav\\Documents\\PlatformIO\\Projects\\Electronic smart lock",
         "file": "C:\\Users\\Rostyslav\\.platformio\\packages\\framework-cmsis-stm32f1\\Source\\Templates\\system_stm32f1xx.c",
-        "output": ".pio\\build\\genericSTM32F103C8\\FrameworkCMSIS\\system_stm32f1xx.o"
+        "output": ".pio\\build\\bluepill_f103c8\\FrameworkCMSIS\\system_stm32f1xx.o"
+    },
+    {
+        "command": "C:\\Users\\Rostyslav\\.platformio\\packages\\toolchain-gccarmnoneeabi\\bin\\arm-none-eabi-g++.exe -o .pio\\build\\bluepill_f103c8\\src\\app\\app.o -c -fno-rtti -fno-exceptions -Os -ffunction-sections -fdata-sections -Wall -mthumb -mcpu=cortex-m3 -DPLATFORMIO=60200 -DSTM32F1 -DSTM32F103xB -DF_CPU=72000000L -Iinclude -Isrc -IC:\\Users\\Rostyslav\\.platformio\\packages\\framework-cmsis\\CMSIS\\Include -IC:\\Users\\Rostyslav\\.platformio\\packages\\framework-cmsis-stm32f1\\Include src\\app\\app.cpp",
+        "directory": "C:\\Users\\Rostyslav\\Documents\\PlatformIO\\Projects\\Electronic smart lock",
+        "file": "src\\app\\app.cpp",
+        "output": ".pio\\build\\bluepill_f103c8\\src\\app\\app.o"
+    },
+    {
+        "command": "C:\\Users\\Rostyslav\\.platformio\\packages\\toolchain-gccarmnoneeabi\\bin\\arm-none-eabi-g++.exe -o .pio\\build\\bluepill_f103c8\\src\\drivers\\door_sensor.o -c -fno-rtti -fno-exceptions -Os -ffunction-sections -fdata-sections -Wall -mthumb -mcpu=cortex-m3 -DPLATFORMIO=60200 -DSTM32F1 -DSTM32F103xB -DF_CPU=72000000L -Iinclude -Isrc -IC:\\Users\\Rostyslav\\.platformio\\packages\\framework-cmsis\\CMSIS\\Include -IC:\\Users\\Rostyslav\\.platformio\\packages\\framework-cmsis-stm32f1\\Include src\\drivers\\door_sensor.cpp",
+        "directory": "C:\\Users\\Rostyslav\\Documents\\PlatformIO\\Projects\\Electronic smart lock",
+        "file": "src\\drivers\\door_sensor.cpp",
+        "output": ".pio\\build\\bluepill_f103c8\\src\\drivers\\door_sensor.o"
+    },
+    {
+        "command": "C:\\Users\\Rostyslav\\.platformio\\packages\\toolchain-gccarmnoneeabi\\bin\\arm-none-eabi-g++.exe -o .pio\\build\\bluepill_f103c8\\src\\drivers\\flash_driver.o -c -fno-rtti -fno-exceptions -Os -ffunction-sections -fdata-sections -Wall -mthumb -mcpu=cortex-m3 -DPLATFORMIO=60200 -DSTM32F1 -DSTM32F103xB -DF_CPU=72000000L -Iinclude -Isrc -IC:\\Users\\Rostyslav\\.platformio\\packages\\framework-cmsis\\CMSIS\\Include -IC:\\Users\\Rostyslav\\.platformio\\packages\\framework-cmsis-stm32f1\\Include src\\drivers\\flash_driver.cpp",
+        "directory": "C:\\Users\\Rostyslav\\Documents\\PlatformIO\\Projects\\Electronic smart lock",
+        "file": "src\\drivers\\flash_driver.cpp",
+        "output": ".pio\\build\\bluepill_f103c8\\src\\drivers\\flash_driver.o"
+    },
+    {
+        "command": "C:\\Users\\Rostyslav\\.platformio\\packages\\toolchain-gccarmnoneeabi\\bin\\arm-none-eabi-g++.exe -o .pio\\build\\bluepill_f103c8\\src\\drivers\\gpio.o -c -fno-rtti -fno-exceptions -Os -ffunction-sections -fdata-sections -Wall -mthumb -mcpu=cortex-m3 -DPLATFORMIO=60200 -DSTM32F1 -DSTM32F103xB -DF_CPU=72000000L -Iinclude -Isrc -IC:\\Users\\Rostyslav\\.platformio\\packages\\framework-cmsis\\CMSIS\\Include -IC:\\Users\\Rostyslav\\.platformio\\packages\\framework-cmsis-stm32f1\\Include src\\drivers\\gpio.cpp",
+        "directory": "C:\\Users\\Rostyslav\\Documents\\PlatformIO\\Projects\\Electronic smart lock",
+        "file": "src\\drivers\\gpio.cpp",
+        "output": ".pio\\build\\bluepill_f103c8\\src\\drivers\\gpio.o"
+    },
+    {
+        "command": "C:\\Users\\Rostyslav\\.platformio\\packages\\toolchain-gccarmnoneeabi\\bin\\arm-none-eabi-g++.exe -o .pio\\build\\bluepill_f103c8\\src\\drivers\\i2c.o -c -fno-rtti -fno-exceptions -Os -ffunction-sections -fdata-sections -Wall -mthumb -mcpu=cortex-m3 -DPLATFORMIO=60200 -DSTM32F1 -DSTM32F103xB -DF_CPU=72000000L -Iinclude -Isrc -IC:\\Users\\Rostyslav\\.platformio\\packages\\framework-cmsis\\CMSIS\\Include -IC:\\Users\\Rostyslav\\.platformio\\packages\\framework-cmsis-stm32f1\\Include src\\drivers\\i2c.cpp",
+        "directory": "C:\\Users\\Rostyslav\\Documents\\PlatformIO\\Projects\\Electronic smart lock",
+        "file": "src\\drivers\\i2c.cpp",
+        "output": ".pio\\build\\bluepill_f103c8\\src\\drivers\\i2c.o"
+    },
+    {
+        "command": "C:\\Users\\Rostyslav\\.platformio\\packages\\toolchain-gccarmnoneeabi\\bin\\arm-none-eabi-g++.exe -o .pio\\build\\bluepill_f103c8\\src\\drivers\\keypad.o -c -fno-rtti -fno-exceptions -Os -ffunction-sections -fdata-sections -Wall -mthumb -mcpu=cortex-m3 -DPLATFORMIO=60200 -DSTM32F1 -DSTM32F103xB -DF_CPU=72000000L -Iinclude -Isrc -IC:\\Users\\Rostyslav\\.platformio\\packages\\framework-cmsis\\CMSIS\\Include -IC:\\Users\\Rostyslav\\.platformio\\packages\\framework-cmsis-stm32f1\\Include src\\drivers\\keypad.cpp",
+        "directory": "C:\\Users\\Rostyslav\\Documents\\PlatformIO\\Projects\\Electronic smart lock",
+        "file": "src\\drivers\\keypad.cpp",
+        "output": ".pio\\build\\bluepill_f103c8\\src\\drivers\\keypad.o"
+    },
+    {
+        "command": "C:\\Users\\Rostyslav\\.platformio\\packages\\toolchain-gccarmnoneeabi\\bin\\arm-none-eabi-g++.exe -o .pio\\build\\bluepill_f103c8\\src\\drivers\\lcd.o -c -fno-rtti -fno-exceptions -Os -ffunction-sections -fdata-sections -Wall -mthumb -mcpu=cortex-m3 -DPLATFORMIO=60200 -DSTM32F1 -DSTM32F103xB -DF_CPU=72000000L -Iinclude -Isrc -IC:\\Users\\Rostyslav\\.platformio\\packages\\framework-cmsis\\CMSIS\\Include -IC:\\Users\\Rostyslav\\.platformio\\packages\\framework-cmsis-stm32f1\\Include src\\drivers\\lcd.cpp",
+        "directory": "C:\\Users\\Rostyslav\\Documents\\PlatformIO\\Projects\\Electronic smart lock",
+        "file": "src\\drivers\\lcd.cpp",
+        "output": ".pio\\build\\bluepill_f103c8\\src\\drivers\\lcd.o"
+    },
+    {
+        "command": "C:\\Users\\Rostyslav\\.platformio\\packages\\toolchain-gccarmnoneeabi\\bin\\arm-none-eabi-g++.exe -o .pio\\build\\bluepill_f103c8\\src\\drivers\\pin_entry.o -c -fno-rtti -fno-exceptions -Os -ffunction-sections -fdata-sections -Wall -mthumb -mcpu=cortex-m3 -DPLATFORMIO=60200 -DSTM32F1 -DSTM32F103xB -DF_CPU=72000000L -Iinclude -Isrc -IC:\\Users\\Rostyslav\\.platformio\\packages\\framework-cmsis\\CMSIS\\Include -IC:\\Users\\Rostyslav\\.platformio\\packages\\framework-cmsis-stm32f1\\Include src\\drivers\\pin_entry.cpp",
+        "directory": "C:\\Users\\Rostyslav\\Documents\\PlatformIO\\Projects\\Electronic smart lock",
+        "file": "src\\drivers\\pin_entry.cpp",
+        "output": ".pio\\build\\bluepill_f103c8\\src\\drivers\\pin_entry.o"
+    },
+    {
+        "command": "C:\\Users\\Rostyslav\\.platformio\\packages\\toolchain-gccarmnoneeabi\\bin\\arm-none-eabi-g++.exe -o .pio\\build\\bluepill_f103c8\\src\\drivers\\servo.o -c -fno-rtti -fno-exceptions -Os -ffunction-sections -fdata-sections -Wall -mthumb -mcpu=cortex-m3 -DPLATFORMIO=60200 -DSTM32F1 -DSTM32F103xB -DF_CPU=72000000L -Iinclude -Isrc -IC:\\Users\\Rostyslav\\.platformio\\packages\\framework-cmsis\\CMSIS\\Include -IC:\\Users\\Rostyslav\\.platformio\\packages\\framework-cmsis-stm32f1\\Include src\\drivers\\servo.cpp",
+        "directory": "C:\\Users\\Rostyslav\\Documents\\PlatformIO\\Projects\\Electronic smart lock",
+        "file": "src\\drivers\\servo.cpp",
+        "output": ".pio\\build\\bluepill_f103c8\\src\\drivers\\servo.o"
+    },
+    {
+        "command": "C:\\Users\\Rostyslav\\.platformio\\packages\\toolchain-gccarmnoneeabi\\bin\\arm-none-eabi-g++.exe -o .pio\\build\\bluepill_f103c8\\src\\drivers\\storage.o -c -fno-rtti -fno-exceptions -Os -ffunction-sections -fdata-sections -Wall -mthumb -mcpu=cortex-m3 -DPLATFORMIO=60200 -DSTM32F1 -DSTM32F103xB -DF_CPU=72000000L -Iinclude -Isrc -IC:\\Users\\Rostyslav\\.platformio\\packages\\framework-cmsis\\CMSIS\\Include -IC:\\Users\\Rostyslav\\.platformio\\packages\\framework-cmsis-stm32f1\\Include src\\drivers\\storage.cpp",
+        "directory": "C:\\Users\\Rostyslav\\Documents\\PlatformIO\\Projects\\Electronic smart lock",
+        "file": "src\\drivers\\storage.cpp",
+        "output": ".pio\\build\\bluepill_f103c8\\src\\drivers\\storage.o"
+    },
+    {
+        "command": "C:\\Users\\Rostyslav\\.platformio\\packages\\toolchain-gccarmnoneeabi\\bin\\arm-none-eabi-g++.exe -o .pio\\build\\bluepill_f103c8\\src\\drivers\\timer.o -c -fno-rtti -fno-exceptions -Os -ffunction-sections -fdata-sections -Wall -mthumb -mcpu=cortex-m3 -DPLATFORMIO=60200 -DSTM32F1 -DSTM32F103xB -DF_CPU=72000000L -Iinclude -Isrc -IC:\\Users\\Rostyslav\\.platformio\\packages\\framework-cmsis\\CMSIS\\Include -IC:\\Users\\Rostyslav\\.platformio\\packages\\framework-cmsis-stm32f1\\Include src\\drivers\\timer.cpp",
+        "directory": "C:\\Users\\Rostyslav\\Documents\\PlatformIO\\Projects\\Electronic smart lock",
+        "file": "src\\drivers\\timer.cpp",
+        "output": ".pio\\build\\bluepill_f103c8\\src\\drivers\\timer.o"
+    },
+    {
+        "command": "C:\\Users\\Rostyslav\\.platformio\\packages\\toolchain-gccarmnoneeabi\\bin\\arm-none-eabi-g++.exe -o .pio\\build\\bluepill_f103c8\\src\\main.o -c -fno-rtti -fno-exceptions -Os -ffunction-sections -fdata-sections -Wall -mthumb -mcpu=cortex-m3 -DPLATFORMIO=60200 -DSTM32F1 -DSTM32F103xB -DF_CPU=72000000L -Iinclude -Isrc -IC:\\Users\\Rostyslav\\.platformio\\packages\\framework-cmsis\\CMSIS\\Include -IC:\\Users\\Rostyslav\\.platformio\\packages\\framework-cmsis-stm32f1\\Include src\\main.cpp",
+        "directory": "C:\\Users\\Rostyslav\\Documents\\PlatformIO\\Projects\\Electronic smart lock",
+        "file": "src\\main.cpp",
+        "output": ".pio\\build\\bluepill_f103c8\\src\\main.o"
+    },
+    {
+        "command": "C:\\Users\\Rostyslav\\.platformio\\packages\\toolchain-gccarmnoneeabi\\bin\\arm-none-eabi-g++.exe -o .pio\\build\\bluepill_f103c8\\src\\system\\system.o -c -fno-rtti -fno-exceptions -Os -ffunction-sections -fdata-sections -Wall -mthumb -mcpu=cortex-m3 -DPLATFORMIO=60200 -DSTM32F1 -DSTM32F103xB -DF_CPU=72000000L -Iinclude -Isrc -IC:\\Users\\Rostyslav\\.platformio\\packages\\framework-cmsis\\CMSIS\\Include -IC:\\Users\\Rostyslav\\.platformio\\packages\\framework-cmsis-stm32f1\\Include src\\system\\system.cpp",
+        "directory": "C:\\Users\\Rostyslav\\Documents\\PlatformIO\\Projects\\Electronic smart lock",
+        "file": "src\\system\\system.cpp",
+        "output": ".pio\\build\\bluepill_f103c8\\src\\system\\system.o"
     }
 ]
