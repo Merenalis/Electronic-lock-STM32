@@ -5,7 +5,7 @@ void DoorSensor::init() {
   if (gpio_ == nullptr || timer_ == nullptr) {
     return;
   }
-  uint8_t start = timer_->get_millis();
+  uint32_t start = timer_->get_millis();
 
   gpio_->init(port_, pin_, GPIO::GPIO_Mode::Input, GPIO::GPIO_Config::Pull_Up,
               GPIO::GPIO_Speed::MHz_2);
@@ -21,27 +21,49 @@ void DoorSensor::init() {
 }
 
 void DoorSensor::update() {
-  GPIO::GPIO_State raw_state = gpio_->read(port_, pin_);
-  DoorState current_door_state = raw_to_state(raw_state);
-  uint32_t now = timer_->get_millis();
+    uint32_t now = timer_->get_millis();
 
-  if (current_door_state != last_raw_state) {
-    last_raw_state = current_door_state;
-    last_change_time = now;
-    return;
-  }
+    if (interrupt_received) {
+        interrupt_received = false;
 
-  if (now - last_change_time < DEBOUNCE_TIME_MS) {
-    return;
-  }
+        DoorState current_door_state =
+            raw_to_state(gpio_->read(port_, pin_));
 
-  if (current_door_state == state) {
-    return;
-  }
+        if (current_door_state != last_raw_state) {
+            last_raw_state = current_door_state;
+            last_change_time = now;
+        }
 
-  state = current_door_state;
-  state_time = now;
-  changed = true;
+        debounce_active = true;
+    }
+
+    if (!debounce_active) {
+        return;
+    }
+
+    if (now - last_change_time < DEBOUNCE_TIME_MS) {
+        return;
+    }
+
+    DoorState current_door_state =
+        raw_to_state(gpio_->read(port_, pin_));
+
+    debounce_active = false;
+
+    if (current_door_state != last_raw_state) {
+        last_raw_state = current_door_state;
+        last_change_time = now;
+        debounce_active = true;
+        return;
+    }
+
+    if (current_door_state == state) {
+        return;
+    }
+
+    state = current_door_state;
+    state_time = now;
+    changed = true;
 }
 
 DoorState DoorSensor::raw_to_state(GPIO::GPIO_State raw_state) {
@@ -59,3 +81,5 @@ bool DoorSensor::has_changed() {
   changed = false;
   return current;
 }
+
+void DoorSensor::on_interrupt() { interrupt_received = true; }

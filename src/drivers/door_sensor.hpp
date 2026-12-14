@@ -14,6 +14,7 @@ public:
   void update();
   DoorState get_state() const;
   bool has_changed();
+  void on_interrupt();
 
 private:
   Timer *timer_;
@@ -28,4 +29,6 @@ private:
   uint32_t last_change_time;
   static constexpr uint32_t DEBOUNCE_TIME_MS = 30;
   bool changed = false;
+  volatile bool interrupt_received = false;
+  bool debounce_active = false;
 };

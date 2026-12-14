@@ -1,5 +1,6 @@
 #include "app/app.hpp"
 #include "drivers/door_sensor.hpp"
+#include "drivers/exti.hpp"
 #include "drivers/flash_driver.hpp"
 #include "drivers/gpio.hpp"
 #include "drivers/i2c.hpp"
@@ -9,6 +10,7 @@
 #include "drivers/servo.hpp"
 #include "drivers/storage.hpp"
 #include "drivers/timer.hpp"
+#include "drivers/watchdog.hpp"
 #include "stm32f1xx.h"
 #include "system/system.hpp"
 
@@ -43,10 +45,13 @@ int main() {
   FlashDriver flash_driver;
   Storage storage(flash_driver);
   storage.init();
-
+  Watchdog watchdog;
+  Exti exti;
+  exti.init(&door_sensor);
   App app(timer, servo, lcd, door_sensor, storage);
 
   app.init();
+  watchdog.init();
 
   while (true) {
     door_sensor.update();
@@ -58,5 +63,6 @@ int main() {
       app.handle_key(key);
     }
     app.update();
+    watchdog.feed();
   }
 }
