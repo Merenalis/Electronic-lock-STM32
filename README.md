@@ -4,11 +4,7 @@ A keypad-controlled electronic door lock written in **bare-metal C++** (CMSIS, n
 
 > All peripheral drivers (GPIO, Timer, I2C, LCD, Servo, Flash, Watchdog) are written from scratch at register level. The goal of the project is to learn and demonstrate embedded fundamentals: non-blocking design, debouncing, state machines, safe Flash storage, and fault recovery.
 
-<!-- TODO: add a photo of the assembled device and/or a short demo GIF -->
-
-<!-- !\[Demo](docs/demo.gif) -->
-
-\---
+<img width="2560" height="1440" alt="image" src="https://github.com/user-attachments/assets/eca632b5-ac43-48ed-9bfd-46340206c2ac" />
 
 ## Features
 
@@ -21,7 +17,7 @@ The bolt is **only closed when the door is closed**, so it can never be driven i
 * **Independent watchdog (IWDG)** that resets the MCU if the main loop ever hangs.
 * **Fully non-blocking main loop**: no `delay()` in the application logic; all timing is based on a 1 ms hardware timer tick.
 
-\---
+
 
 ## Hardware
 
@@ -45,7 +41,7 @@ The bolt is **only closed when the door is closed**, so it can never be driven i
 |Servo (PWM)|`PA8`|TIM1, 0° = locked, 180° = unlocked, powered from 5 V|
 |Test LED|`PC13`|On-board LED, active low (used during development)|
 
-\---
+
 
 ### Lock state machine
 
@@ -67,7 +63,7 @@ stateDiagram-v2
 
 The bolt is closed only when the door sensor reports `CLOSED`. This is checked both in the transitions and as a second line of defense inside the entry action.
 
-\---
+
 
 ## Key design decisions
 
@@ -115,7 +111,7 @@ The independent watchdog (IWDG, clocked from the internal LSI oscillator) is sta
 * The timeout is deliberately much longer than a Flash page erase.
 * The debugger freeze bit for IWDG is set so breakpoints do not reset the MCU.
 
-\---
+
 
 ## Usage
 
@@ -126,7 +122,7 @@ The independent watchdog (IWDG, clocked from the internal LSI oscillator) is sta
 5. Open the door. The lock waits and does **not** move the bolt while the door is open.
 6. Close the door. After a short delay the bolt closes and the lock returns to `Enter pin:`.
 
-\---
+
 
 ## Roadmap
 
